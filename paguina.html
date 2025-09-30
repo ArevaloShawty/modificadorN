@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificadores y Atributos de Columna MySQL</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración para usar la fuente Inter -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        /* Estilo para bloques de código SQL (simulado) */
+        .sql-code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            padding: 0.5rem;
+            border-radius: 0.375rem; /* rounded-md */
+            background-color: #1f2937; /* Gray-800 */
+            color: #d1d5db; /* Gray-300 */
+            white-space: pre-wrap; /* Permite saltos de línea */
+        }
+        .sql-keyword { color: #60a5fa; font-weight: bold; } /* Blue-400 */
+        .sql-type { color: #34d399; font-weight: bold; } /* Emerald-400 */
+        .sql-modifier { color: #facc15; font-weight: bold; } /* Yellow-400 */
+        .sql-string { color: #f87171; } /* Red-400 */
+        .sql-comment { color: #9ca3af; } /* Gray-400 */
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">
+                Modificadores y Atributos de Columna en MySQL
+            </h1>
+            <p class="text-xl text-gray-600">
+                Guía completa sobre las propiedades que definen el comportamiento de tus datos.
+            </p>
+        </header>
+
+        <div class="bg-white shadow-2xl rounded-xl overflow-hidden">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-indigo-600">
+                    <tr>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider w-1/12">
+                            #
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider w-1/5">
+                            Modificador / Atributo
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider w-1/4">
+                            ¿Qué es?
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider">
+                            ¿Cómo se usa? (Ejemplo)
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider w-1/4">
+                            ¿Para qué sirve?
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    <!-- Fila 1: PRIMARY KEY -->
+                    <tr class="hover:bg-indigo-50 transition duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">1</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-base font-semibold text-indigo-700">PRIMARY KEY</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Restricción que identifica de forma **única** cada fila. Es el identificador principal de la tabla.</td>
+                        <td class="px-6 py-4">
+                            <pre class="sql-code">
+<span class="sql-keyword">CREATE TABLE</span> productos (
+  id <span class="sql-type">INT</span> <span class="sql-modifier">NOT NULL PRIMARY KEY</span>
+);</pre>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Asegura la **integridad** y la **identificación exclusiva** de cada registro. Implica automáticamente `NOT NULL` y `UNIQUE`.</td>
+                    </tr>
+                    
+                    <!-- Fila 2: UNIQUE -->
+                    <tr class="hover:bg-indigo-50 transition duration-150 bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">2</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-base font-semibold text-indigo-700">UNIQUE</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Restricción que garantiza que todos los valores en la columna sean **diferentes**.</td>
+                        <td class="px-6 py-4">
+                            <pre class="sql-code">
+<span class="sql-keyword">CREATE TABLE</span> usuarios (
+  email <span class="sql-type">VARCHAR</span>(255) <span class="sql-modifier">UNIQUE</span>
+);</pre>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Previene la duplicidad de datos importantes (ej. correos electrónicos, nombres de usuario o números de seguro social). A diferencia de `PRIMARY KEY`, **permite `NULL`**.</td>
+                    </tr>
+                    
+                    <!-- Fila 3: NOT NULL -->
+                    <tr class="hover:bg-indigo-50 transition duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">3</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-base font-semibold text-indigo-700">NOT NULL</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Restricción que **impide** que la columna acepte valores nulos (`NULL`).</td>
+                        <td class="px-6 py-4">
+                            <pre class="sql-code">
+<span class="sql-keyword">CREATE TABLE</span> tareas (
+  descripcion <span class="sql-type">TEXT</span> <span class="sql-modifier">NOT NULL</span>
+);</pre>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Asegura la **presencia de datos**. Garantiza que el campo siempre tenga un valor explícito.</td>
+                    </tr>
+                    
+                    <!-- Fila 4: AUTO_INCREMENT -->
+                    <tr class="hover:bg-indigo-50 transition duration-150 bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">4</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-base font-semibold text-indigo-700">AUTO_INCREMENT</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Modificador que genera un valor entero **secuencial** automáticamente en cada inserción.</td>
+                        <td class="px-6 py-4">
+                            <pre class="sql-code">
+<span class="sql-keyword">CREATE TABLE</span> logs (
+  log_id <span class="sql-type">BIGINT</span> <span class="sql-modifier">AUTO_INCREMENT PRIMARY KEY</span>
+);</pre>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Ideal para claves primarias. Simplifica la inserción de datos y garantiza que los IDs sean únicos sin intervención manual.</td>
+                    </tr>
+
+                    <!-- Fila 5: UNSIGNED -->
+                    <tr class="hover:bg-indigo-50 transition duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">5</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-base font-semibold text-indigo-700">UNSIGNED</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Modificador de tipo numérico que **elimina el signo negativo**.</td>
+                        <td class="px-6 py-4">
+                            <pre class="sql-code">
+<span class="sql-keyword">CREATE TABLE</span> stock (
+  cantidad <span class="sql-type">SMALLINT</span> <span class="sql-modifier">UNSIGNED</span>
+);</pre>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">**Duplica el rango positivo** de la columna. Útil para valores que nunca serán negativos (ej. edades, cantidades de inventario, IDs).</td>
+                    </tr>
+                    
+                    <!-- Fila 6: ZEROFILL -->
+                    <tr class="hover:bg-indigo-50 transition duration-150 bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">6</td>
+                        <td class="px-6 py-4 text-base font-semibold text-indigo-700">ZEROFILL <span class="text-xs text-red-500">(Obsoleto)</span></td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Modificador que rellena el número con ceros a la izquierda hasta el ancho de visualización especificado.</td>
+                        <td class="px-6 py-4">
+                            <pre class="sql-code">
+<span class="sql-keyword">CREATE TABLE</span> codes (
+  folio <span class="sql-type">INT</span>(5) <span class="sql-modifier">ZEROFILL</span>
+); <span class="sql-comment">/* Almacenar 123 muestra 00123 */</span></pre>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">**Formato de visualización**. Útil para códigos de longitud fija. Automáticamente implica `UNSIGNED`. Se recomienda usar la función `LPAD()` en su lugar.</td>
+                    </tr>
+                    
+                    <!-- Fila 7: DEFAULT -->
+                    <tr class="hover:bg-indigo-50 transition duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">7</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-base font-semibold text-indigo-700">DEFAULT</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Cláusula que especifica un valor que se usará si no se proporciona uno al insertar.</td>
+                        <td class="px-6 py-4">
+                            <pre class="sql-code">
+<span class="sql-keyword">CREATE TABLE</span> pedidos (
+  fecha <span class="sql-type">DATETIME</span> <span class="sql-modifier">DEFAULT</span> <span class="sql-keyword">CURRENT_TIMESTAMP</span>
+);</pre>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Asegura que la columna siempre tenga un valor conocido, mejorando la consistencia de los datos.</td>
+                    </tr>
+                    
+                    <!-- Fila 8: BINARY -->
+                    <tr class="hover:bg-indigo-50 transition duration-150 bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">8</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-base font-semibold text-indigo-700">BINARY</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Atributo para tipos de cadena que realiza comparaciones **sensibles a mayúsculas y minúsculas**.</td>
+                        <td class="px-6 py-4">
+                            <pre class="sql-code">
+<span class="sql-keyword">CREATE TABLE</span> passwords (
+  pwd <span class="sql-type">VARCHAR</span>(100) <span class="sql-modifier">BINARY</span>
+); <span class="sql-comment">/* 'ABC' ≠ 'abc' */</span></pre>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">Fuerza una comparación estricta basada en los valores de byte. Esencial para almacenar contraseñas o datos que requieren sensibilidad de mayúsculas/minúsculas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Script para agregar interacción y color a los ejemplos -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Esta función simula el resaltado de sintaxis de SQL
+            // Reemplaza las palabras clave con clases CSS para darles color
+            document.querySelectorAll('.sql-code').forEach(pre => {
+                let html = pre.innerHTML;
+                
+                // Palabras clave SQL (Azul)
+                html = html.replace(/\b(CREATE TABLE|INSERT INTO|SELECT|FROM|WHERE|UPDATE|DELETE|SET|CURRENT_TIMESTAMP)\b/g, '<span class="sql-keyword">$&</span>');
+                
+                // Tipos de datos (Verde)
+                html = html.replace(/\b(INT|TINYINT|SMALLINT|MEDIUMINT|BIGINT|VARCHAR|TEXT|DATETIME)\b/g, '<span class="sql-type">$&</span>');
+                
+                // Modificadores (Amarillo)
+                html = html.replace(/\b(NOT NULL|PRIMARY KEY|UNIQUE|AUTO_INCREMENT|UNSIGNED|ZEROFILL|DEFAULT|BINARY)\b/g, '<span class="sql-modifier">$&</span>');
+                
+                // Comentarios
+                html = html.replace(/(\/\*.*?\*\/)/g, '<span class="sql-comment">$&</span>');
+
+                pre.innerHTML = html;
+            });
+        });
+    </script>
+</body>
+</html>
